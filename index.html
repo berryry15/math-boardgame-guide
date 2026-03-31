@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>보드게임 수학 동아리 — 주차별 보고서 가이드</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+tailwind.config = {
+  theme: {
+    extend: {
+      colors: {
+        'page-bg': '#F0F2F5',
+        ink:   { DEFAULT: '#111827', 2: '#374151' },
+        muted: '#9CA3AF',
+        rule:  '#E5E7EB',
+        s1:    { DEFAULT: '#0369A1', mid: '#0EA5E9', pale: '#F0F9FF', border: '#BAE6FD' },
+        s2:    { DEFAULT: '#5B21B6', mid: '#7C3AED', pale: '#F5F3FF', border: '#DDD6FE' },
+        kids:  { bg: '#ECFDF5', c: '#065F46', em: '#D1FAE5' },
+        spark: { bg: '#1F2937', c: '#F9FAFB', acc: '#FCD34D' },
+      },
+      fontFamily: { sans: ['Noto Sans KR', 'sans-serif'] },
+    }
+  }
+}
+</script>
+<style>
+  /* Tailwind로 표현 불가한 컨텍스트 의존 스타일 */
+  .kw { font-weight: 700; }
+  .s1-card .kw { color: #0369A1; }
+  .s2-card .kw { color: #5B21B6; }
+  .sec-kids em { font-style: normal; background: #D1FAE5; border-radius: 4px; padding: 0 4px; font-weight: 500; }
+  .sec-kids strong { color: #065F46; font-weight: 700; }
+  .sec-spark strong { color: #FCD34D; font-weight: 700; }
+  .ci-note li { list-style: none; padding-left: 14px; position: relative; }
+  .ci-note li::before { content: '–'; position: absolute; left: 0; color: #9CA3AF; }
+  @media (max-width: 500px) {
+    .game-img, .img-placeholder { height: 160px !important; }
+    .card { border-radius: 12px !important; }
+    .mob-px { padding-left: 14px !important; padding-right: 14px !important; }
+    header { padding-top: 40px !important; padding-bottom: 36px !important; padding-left: 16px !important; padding-right: 16px !important; }
+  }
+</style>
+</head>
+<body class="bg-page-bg text-ink font-sans text-sm leading-[1.7] antialiased">
+
+<!-- ── 헤더 (정적) ── -->
+<header class="bg-ink px-6 pt-14 pb-12">
+  <div class="max-w-[640px] mx-auto">
+    <div class="text-[11px] font-medium tracking-[2.5px] uppercase text-muted mb-4">2026학년도 자율동아리 · 활동보고서 가이드</div>
+    <h1 class="text-[clamp(28px,5vw,48px)] font-bold leading-[1.15] text-gray-50 tracking-tight">
+      보드게임으로 배우는<br><span class="text-spark-acc font-black">수학의 원리</span>
+    </h1>
+    <div class="flex flex-wrap gap-2 mt-5">
+      <span class="text-xs text-gray-400 px-3 py-1 border border-gray-600 rounded-full">중학교 1학년</span>
+      <span class="text-xs text-gray-400 px-3 py-1 border border-gray-600 rounded-full">연간 15주차</span>
+      <span class="text-xs text-gray-400 px-3 py-1 border border-gray-600 rounded-full">1학기 8회 · 2학기 7회</span>
+    </div>
+  </div>
+</header>
+
+<!-- ── 카드 렌더링 영역 ── -->
+<div id="app"></div>
+
+<!-- ── 체크리스트 (정적) ── -->
+<div class="mob-px max-w-[640px] mx-auto px-5 mt-12 mb-20">
+  <div class="bg-white rounded-2xl overflow-hidden shadow-sm">
+    <div class="px-6 py-5 bg-spark-bg">
+      <div class="text-sm font-bold tracking-[0.5px] text-spark-acc">📋 마지막 체크리스트</div>
+    </div>
+    <div class="flex gap-3.5 items-start px-6 py-4 border-b border-rule text-[13.5px] leading-[1.7] text-ink-2">
+      <div class="flex-shrink-0 w-[22px] h-[22px] rounded-full bg-ink text-[11px] font-bold text-spark-acc flex items-center justify-center mt-0.5">1</div>
+      <div>
+        <strong class="font-bold text-ink">개별 활동일지 작성 및 담임 확인</strong> — 매 활동 후 1주일 이내에 개별 활동일지를 작성하고, 담임선생님께 확인을 받아야 합니다. 확인이 완료된 활동일지는 <strong class="font-bold text-ink">동아리 조장이 모아서 보관</strong>하고, 학기말에 담당선생님께 일괄 제출합니다.
+        <div class="ci-note mt-2.5 p-3 bg-gray-50 rounded-lg border border-rule text-xs text-gray-500 leading-[1.8]">
+          <ul>
+            <li>활동일시 · 장소 · 시간 · 준비물 · 활동역할 · 활동내용 빠짐없이 기재</li>
+            <li>기간이 지나면 미인정 처리 — 기한(활동 후 1주일) 내 제출 필수</li>
+            <li>연간 15회(1학기 8회) 이상 운영 시 생기부 동아리란 기재 가능</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="flex gap-3.5 items-start px-6 py-4 border-b border-rule text-[13.5px] leading-[1.7] text-ink-2">
+      <div class="flex-shrink-0 w-[22px] h-[22px] rounded-full bg-ink text-[11px] font-bold text-spark-acc flex items-center justify-center mt-0.5">2</div>
+      <div><strong class="font-bold text-ink">날짜 확인</strong> — 보고서 상단에 해당 주차 날짜를 반드시 기재합니다.</div>
+    </div>
+    <div class="flex gap-3.5 items-start px-6 py-4 border-b border-rule text-[13.5px] leading-[1.7] text-ink-2">
+      <div class="flex-shrink-0 w-[22px] h-[22px] rounded-full bg-ink text-[11px] font-bold text-spark-acc flex items-center justify-center mt-0.5">3</div>
+      <div><strong class="font-bold text-ink">수학실 관리</strong> — 활동 후 보드게임 부속품이 섞이지 않게 잘 정리합니다.</div>
+    </div>
+  </div>
+</div>
+
+<script>
+// ═══════════════════════════════════════════════════════
+// 1. 학기 데이터
+// ═══════════════════════════════════════════════════════
+const SEMESTERS = [
+  {
+    id: 1,
+    title:    '1학기 — 논리적 사고와 수의 체계',
+    subtitle: '집합 · 비율 · 도형 · 부등식 · 통계',
+  },
+  {
+    id: 2,
+    title:    '2학기 — 확률적 사고와 그래프 이론',
+    subtitle: '확률 · 기댓값 · 독립 시행 · 최단 경로',
+  },
+]
+
+// ═══════════════════════════════════════════════════════
+// 2. 주차 데이터
+//    imgKey    : 이미지 DOM id 용 키
+//    wikiTitle : Wikipedia API 검색 제목 (이미지 우선)
+//    namuTitle : Wikipedia 이미지 없을 때 나무위키 링크용 (한글 문서명)
+// ═══════════════════════════════════════════════════════
+const WEEKS = [
+  {
+    sem: 1, week: 1,
+    date: '2026. 4. 1', title: '루미큐브', subtitle: '동아리 소개 및 첫 활동',
+    emoji: '🎲', imgKey: 'rummikub', wikiTitle: 'Rummikub', namuTitle: '루미큐브',
+    math:  `숫자 칩의 조합 규칙을 '연속(Run)'과 '그룹(Group)'으로 분류하며 <span class="kw">집합과 분류</span>의 기초를 학습함. 칩을 재배치할 때 기존 집합의 원소를 분리해 새로운 부분집합을 생성하는 과정으로 논리적 사고력을 배양함.`,
+    kids:  `내 손패에 <em>1·2·3 빨강</em>이 있으면 '순서대로 묶기', <em>5빨강·5파랑·5검정</em>이 있으면 '같은 숫자 묶기'. 이게 수학의 <strong>'분류'</strong>야! 어떻게 묶어야 손패를 가장 빨리 털 수 있을지가 바로 전략의 핵심이야.`,
+    spark: `칩이 13장이라면, 몇 가지 방법으로 그룹을 만들 수 있을까? <strong>경우의 수를 모두 찾아봐!</strong>`,
+  },
+  {
+    sem: 1, week: 2,
+    date: '2026. 4. 15', title: '스플렌더 확장판 ①', subtitle: '유리수의 비율 · 가성비 비교',
+    emoji: '💎', imgKey: 'splendor', wikiTitle: 'Splendor (board game)', namuTitle: '스플렌더',
+    directImg: 'https://i.namu.wiki/i/6HFdBUvu1x4oHYeunmIuTV5z7H0LynVl83B9PiVdntY-5YOWdYBjwZJTKp0eQ2zgGokVYY4n7kosJJ2y2xM49aHl-pDqaX0cyNj2LaMv8xVEyv_-PY-5FaNW7a0YUZK3vdUWTeGVAyx70MQ-ysfWGw.webp',
+    math:  `한정된 보석 토큰으로 카드를 구매할 때 <span class="kw">유리수의 비율과 비교</span>를 적용함. 점수 대비 비용을 분수로 표현하고, 어느 경로가 효율적인지 판단하는 최적화 사고를 훈련함.`,
+    kids:  `편의점에서 <em>1000원짜리 과자</em>와 <em>1500원짜리 과자</em> 중 어느 게 이득인지 따지잖아? 스플렌더도 똑같아. <strong>"점수 ÷ 보석 개수"</strong>를 계산하면 가성비 좋은 카드가 한눈에 보여!`,
+    spark: `보석 5개짜리 카드(1점) vs 보석 3개짜리 카드(1점), <strong>분수로 비교하면 어느 쪽이 이득일까?</strong>`,
+  },
+  {
+    sem: 1, week: 3,
+    date: '2026. 4. 29', title: '스플렌더 확장판 ②', subtitle: '최적화 · 역산 전략',
+    emoji: '💎', imgKey: 'splendor2', wikiTitle: 'Splendor (board game)', namuTitle: '스플렌더',
+    directImg: 'https://i.namu.wiki/i/6HFdBUvu1x4oHYeunmIuTV5z7H0LynVl83B9PiVdntY-5YOWdYBjwZJTKp0eQ2zgGokVYY4n7kosJJ2y2xM49aHl-pDqaX0cyNj2LaMv8xVEyv_-PY-5FaNW7a0YUZK3vdUWTeGVAyx70MQ-ysfWGw.webp',
+    math:  `목표 점수(15점)에 도달하는 경로를 비교하는 <span class="kw">최적화(Optimization)</span> 전략을 심화 탐구함. 귀족 타일 조건을 충족하는 카드 조합을 역산하여 최소 비용 경로를 논리적으로 수립함.`,
+    kids:  `귀족 카드를 얻으려면 초록 카드 4장이 필요해. 그럼 거꾸로 — <em>초록 카드 먼저 → 보석 순서 정하기</em> — 목표를 분해해 역으로 계획 짜는 게 바로 수학의 <strong>'역산'</strong>이야!`,
+    spark: `지금 내 점수가 8점이라면, <strong>앞으로 몇 점이 더 필요하고 몇 턴이 걸릴까?</strong> 미리 계산해보자!`,
+  },
+  {
+    sem: 1, week: 4,
+    date: '2026. 5. 13', title: '할리갈리', subtitle: '조건부 덧셈 · 순간 연산',
+    emoji: '🍓', imgKey: 'halligalli', wikiTitle: 'Halli Galli (card game)', namuTitle: '할리갈리',
+    directImg: 'https://i.namu.wiki/i/QS6LdQS_wwIJdMubRgE6dneo9vgfrC6EBgE4Rki4ZjjRjyowZKTxGAGcR1XcXffhdkLxGCevJBZCd0T-K3ycF7VtILETUJQumeYeOr1pH7hg74Dl2Iep_1dpSxMvLgIKkSs_rOFM9yHAjoydEELYoQ.webp',
+    math:  `여러 카드에 펼쳐진 과일 수를 순간적으로 합산해 합이 5가 되는 순간을 포착하는 <span class="kw">조건부 덧셈 연산</span>을 연습함. 종류별 병렬 처리 능력이 수학적 집중력으로 연결됨.`,
+    kids:  `테이블에 <em>딸기 2개 + 바나나 1개 + 딸기 2개</em>가 나왔을 때, 딸기만 더하면 2+2=4! 아직 종치면 안 돼. <strong>'같은 종류끼리만 더하기'</strong>는 수학의 동류항 개념이야.`,
+    spark: `과일이 딱 5개가 되는 조합은 몇 가지일까? <strong>(5,0) (4,1) (3,2)… 순서쌍으로 정리해봐!</strong>`,
+  },
+  {
+    sem: 1, week: 5,
+    date: '2026. 6. 10', title: '우봉고', subtitle: '도형의 이동 · 테셀레이션',
+    emoji: '🧩', imgKey: 'ubongo', wikiTitle: 'Ubongo', namuTitle: '우봉고',
+    math:  `폴리오미노 조각을 회전·대칭 이동하여 틀에 꼭 맞추는 과정에서 <span class="kw">도형의 합동과 테셀레이션(Tessellation)</span>을 체험함. 빈틈 없이 채운다는 조건이 도형의 넓이 보존 개념과 연결됨.`,
+    kids:  `블록을 <em>90·180·270도</em> 돌리거나 뒤집는 건 수학의 <strong>'도형의 이동'</strong>이야. 욕실 타일이 빈틈없이 붙어있는 게 바로 테셀레이션! 어떤 블록이 회전해도 모양이 같은지 찾아봐.`,
+    spark: `L자 블록을 4번 회전하면 원래 모양으로 돌아와. <strong>어떤 블록의 대칭축이 가장 많을까?</strong>`,
+  },
+  {
+    sem: 1, week: 6,
+    date: '2026. 6. 24', title: '다빈치 코드 ①', subtitle: '부등식 · 범위 추론',
+    emoji: '🔍', imgKey: 'davinci1', wikiTitle: 'Mastermind (board game)', namuTitle: '다빈치 코드(보드게임)',
+    directImg: 'https://i.namu.wiki/i/PlnNaBOrFIzPGmfUa5xwUeWTT4zU_5-OYWtCdVCP1byc6BEufPFzZg7MV2zD59GPIzAZiagyXLtpteltHyAtgxmCpqCykJ4xuUfgnV7EvAqtpJ4b0LMJP9aTmgxmSaKh2lUPSHTfFaLm9ivzCEu2Mw.webp',
+    math:  `칩의 배열 규칙(xₙ &lt; xₙ₊₁)을 근거로 특정 위치의 숫자 범위를 추론하는 <span class="kw">부등식의 성질과 연역 추론</span>을 적용함. '이 자리에 올 수 있는 숫자는 a보다 크고 b보다 작다'는 조건을 수직선 위에서 이해함.`,
+    kids:  `왼쪽에 3, 오른쪽에 8이 있다면? 사이에 올 수 있는 숫자는 <em>4, 5, 6, 7</em>뿐! 수학으로 쓰면 <strong>3 &lt; x &lt; 8</strong>이야. 부등식이 탐정의 추론 도구가 되는 순간이야!`,
+    spark: `상대방 칩의 왼쪽 두 개가 2, 5라면, <strong>세 번째 자리에 올 수 없는 숫자</strong>는? 부등식으로 나타내봐!`,
+  },
+  {
+    sem: 1, week: 7,
+    date: '2026. 7. 1', title: '다빈치 코드 ②', subtitle: '여집합 · 연역 추론 심화',
+    emoji: '🔍', imgKey: 'davinci2', wikiTitle: 'Mastermind (board game)', namuTitle: '다빈치 코드(보드게임)',
+    directImg: 'https://i.namu.wiki/i/PlnNaBOrFIzPGmfUa5xwUeWTT4zU_5-OYWtCdVCP1byc6BEufPFzZg7MV2zD59GPIzAZiagyXLtpteltHyAtgxmCpqCykJ4xuUfgnV7EvAqtpJ4b0LMJP9aTmgxmSaKh2lUPSHTfFaLm9ivzCEu2Mw.webp',
+    math:  `공개된 칩의 값을 소거하며 정답 후보군을 좁히는 <span class="kw">여집합과 연역적 추론 심화</span>를 학습함. 알려진 숫자를 전체 집합에서 제거하며 남은 가능성의 집합을 논리적으로 도출하는 전략을 수립함.`,
+    kids:  `0~11 중 이미 <em>0, 3, 7, 9</em>가 공개됐다면, 남은 숫자는 <em>1, 2, 4, 5, 6, 8, 10, 11</em>뿐! 이걸 수학에서 <strong>'여집합'</strong>이라 해. 정보를 얻을수록 여집합이 줄어들어 정답이 선명해져!`,
+    spark: `후보 숫자가 12개라면, 단서 하나를 얻을 때마다 <strong>평균 몇 개씩 줄어들까?</strong> 가장 효율적인 추론 순서를 설계해봐!`,
+  },
+  {
+    sem: 1, week: 8,
+    date: '2026. 7. 15', title: '1학기 활동 정리', subtitle: '도수분포표 · 막대그래프 · 데이터 분석',
+    emoji: '📊', imgKey: 'summary', wikiTitle: 'Backgammon', namuTitle: '주사위',
+    math:  `1학기 게임별 승률·활동 시간을 수집하여 <span class="kw">도수분포표와 막대그래프</span>로 시각화함. 평균과 최빈값을 산출하여 자신의 전략적 성향을 통계적으로 분석하고 피드백을 실시함.`,
+    kids:  `내가 가장 잘 하는 게임을 '느낌'이 아닌 <strong>'숫자'로 증명</strong>해봐! 5번 중 3번 이겼으면 승률 60%. 그걸 막대그래프로 그리면 <em>강점 게임 vs 약점 게임</em>이 한눈에 보여. 이게 데이터 기반 의사결정이야!`,
+    spark: `동아리 친구들 전체 승률을 합산하면 <strong>항상 100%가 될까?</strong> 왜 그런지(또는 아닌지) 생각해봐!`,
+  },
+  {
+    sem: 2, week: 9,
+    date: '2026. 8. 26', title: '카탄 확장판 (해양) ①', subtitle: '확률 분포표 · 경우의 수',
+    emoji: '🏝️', imgKey: 'catan1', wikiTitle: 'Catan (board game)', namuTitle: '카탄',
+    directImg: 'https://i.namu.wiki/i/Pi5iaZ3aK63pFJaDRBcJfv_yILAA8fKGmoVlL1-fGKJMwJXAnp-_Ykhc5fL_rqOgY1d4M4PVo-jK1HR0ZDC2kiYaB4HFXnCzXATsY6ampG4foRPp1eFNHNF_nEPpRQ6ILaIxSiKdQ-nJd_s_ISQAwg.webp',
+    math:  `두 주사위 합의 <span class="kw">확률 분포표</span>를 직접 작성하고, 각 숫자(2~12)의 이론적 확률을 분수로 표현함. 합이 7이 될 경우의 수가 6가지(6/36)로 가장 높음을 확인하고, 이를 정착지 건설 위치 결정에 활용함.`,
+    kids:  `주사위 두 개를 36번 던지면 합이 7이 <strong>평균 6번</strong>으로 가장 많이 나와. 반면 2나 12는 단 1번! <em>숫자 6, 8이 적힌 땅</em>에 정착지를 세우면 자원을 가장 많이 받을 수 있어. 확률을 아는 사람이 카탄에서 이기는 이유야!`,
+    spark: `합이 <strong>6 또는 8</strong>이 나올 확률을 더하면 얼마일까? 이 두 숫자에 집을 지으면 몇 번에 한 번꼴로 자원을 받게 될까?`,
+  },
+  {
+    sem: 2, week: 10,
+    date: '2026. 9. 9', title: '카탄 확장판 (해양) ②', subtitle: '기댓값 · 투자 우선순위',
+    emoji: '🏝️', imgKey: 'catan2', wikiTitle: 'Catan (board game)', namuTitle: '카탄',
+    directImg: 'https://i.namu.wiki/i/Pi5iaZ3aK63pFJaDRBcJfv_yILAA8fKGmoVlL1-fGKJMwJXAnp-_Ykhc5fL_rqOgY1d4M4PVo-jK1HR0ZDC2kiYaB4HFXnCzXATsY6ampG4foRPp1eFNHNF_nEPpRQ6ILaIxSiKdQ-nJd_s_ISQAwg.webp',
+    math:  `자원 획득의 <span class="kw">기댓값(Expected Value)</span> 개념을 탐구함. 정착지를 도시로 업그레이드할 때 기댓값이 2배가 됨을 수식으로 표현하고, 도로·항구·도시의 투자 우선순위를 기댓값 기반으로 결정함.`,
+    kids:  `정착지는 자원 1개, 도시는 2개. <em>업그레이드하면 기대 수익이 2배!</em> 이게 <strong>'기댓값'</strong>이야. 치킨 집에서 세트 메뉴가 단품보다 이득인지 따지는 것도 기댓값 계산이야.`,
+    spark: `도시를 짓는 비용이 자원 5개라면, <strong>몇 번의 수확이 지나야 본전을 뽑을까?</strong>`,
+  },
+  {
+    sem: 2, week: 11,
+    date: '2026. 9. 30', title: '오델로 &amp; 시타델', subtitle: '대칭 변환 · 순열의 경우의 수',
+    emoji: '⚫', imgKey: 'othello', wikiTitle: 'Reversi', namuTitle: '오셀로(보드게임)',
+    math:  `오델로에서 돌을 뒤집는 행위를 <span class="kw">대칭 변환과 영역의 변화</span>로 분석함. 시타델의 역할 카드 선택 순서를 통해 <span class="kw">순열의 경우의 수</span>를 직관적으로 탐구하고 최적 선택 순서를 설계함.`,
+    kids:  `오델로 모서리 칸은 절대 뒤집히지 않아. <em>가로·세로·대각선 모두</em>에서 끝점이라 포위 불가! 이게 <strong>기하학적 위치의 힘</strong>이야. 시타델은 8개 역할 중 2개 선택 — 조합이 무려 28가지. 가장 강한 조합은?`,
+    spark: `오델로 8×8판에서 <strong>한 수로 뒤집을 수 있는 최대 개수</strong>는 몇 개일까? 직접 그려서 확인해봐!`,
+  },
+  {
+    sem: 2, week: 12,
+    date: '2026. 10. 14', title: '요트다이스', subtitle: '독립 시행 · 조건부 확률',
+    emoji: '🎯', imgKey: 'yacht', wikiTitle: 'Yahtzee', namuTitle: '야추',
+    math:  `주사위 재굴리기를 통한 <span class="kw">독립 시행과 조건부 확률</span>을 탐구함. 풀하우스를 완성할 확률과 안전하게 점수를 챙길 때의 기댓값을 비교하며 리스크 기반 의사결정을 수치화함.`,
+    kids:  `주사위 5개 중 3개가 이미 <em>3·3·3</em>. 나머지 2개로 풀하우스 만들 확률은 <strong>1/6 × 1/6 = 1/36!</strong> 이 확률이 낮다고 판단되면 차라리 15점을 안전하게 챙겨야 해. 이 판단력이 수학의 힘이야!`,
+    spark: `<strong>요트(5개 모두 같은 숫자)</strong>를 한 번에 굴려 성공할 확률은 얼마일까? 분수로 나타내봐!`,
+  },
+  {
+    sem: 2, week: 13,
+    date: '2026. 10. 28', title: '쿼리도', subtitle: '그래프 이론 · 최단 경로',
+    emoji: '🏰', imgKey: 'quoridor', wikiTitle: 'Quoridor', namuTitle: '쿼리도',
+    math:  `게임판을 노드(칸)와 엣지(이동 경로)로 구성된 그래프로 모델링하고 <span class="kw">최단 경로(BFS 알고리즘)</span>의 개념을 탐구함. 벽 설치가 경로의 유효성에 미치는 영향을 이산수학적 관점에서 분석함.`,
+    kids:  `지도 앱이 막힌 도로를 우회하는 것처럼, 벽 하나로 상대의 경로를 <em>5칸→9칸</em>으로 늘릴 수 있어! 이게 <strong>최단 경로 방해 전략</strong>이야. 지하철 노선도, 배달 경로 최적화 모두 이 수학을 써.`,
+    spark: `<strong>벽 한 개로 상대 경로를 가장 많이 늘릴 수 있는 위치</strong>는 어디일까? 판에 직접 그려봐!`,
+  },
+  {
+    sem: 2, week: 14,
+    date: '2026. 11. 11', title: '보고서 작성 ①', subtitle: '수학적 모델링 · 개념 연결',
+    emoji: '✏️', imgKey: 'report', wikiTitle: 'Scrabble', namuTitle: '보드게임',
+    math:  `1년간 탐구한 수학 개념(집합·부등식·확률·그래프)을 연결하여 <span class="kw">수학적 모델링</span>으로 통합함. 각 게임 전략을 수학적 언어로 정형화하고 개념도(Concept Map)로 표현하는 보고서 구조를 설계함.`,
+    kids:  `루미큐브→집합, 다빈치코드→부등식, 카탄→확률, 쿼리도→그래프처럼 <em>게임과 수학 개념을 화살표로 연결</em>해봐. 개념들이 서로 얽혀있다는 걸 발견하는 순간이 수학을 <strong>'이해'</strong>한 순간이야!`,
+    spark: `1년 중 <strong>가장 어려웠던 개념과 가장 쉬웠던 개념</strong>은? 그 차이가 왜 생겼는지 보고서에 솔직하게 써봐!`,
+  },
+  {
+    sem: 2, week: 15,
+    date: '2026. 11. 25', title: '최종 발표 ②', subtitle: '수학적 의사소통 · 메타인지',
+    emoji: '🎤', imgKey: 'final', wikiTitle: 'Chess', namuTitle: '체스',
+    math:  `보드게임 전략의 수학적 구조를 청중 앞에서 논리적으로 설명하는 <span class="kw">수학적 의사소통</span>을 훈련함. 발표 피드백으로 논증 구조의 허점을 발견하고 더 정확한 수학 언어로 개념을 재정의하는 메타인지 활동을 수행함.`,
+    kids:  `발표 핵심은 딱 하나: <em>"내가 이 게임에서 어떤 수학을 봤고, 그게 전략에 어떻게 쓰였나"</em>를 친구들이 이해하게 설명하는 것. <strong>수학을 말로 설명할 수 있다는 게 가장 깊은 이해의 증거야!</strong>`,
+    spark: `<strong>"수학은 게임이다"</strong> vs <strong>"게임은 수학이다"</strong> — 어느 말이 더 맞을까? 발표 마지막에 한 문장으로 정리해봐!`,
+  },
+]
+
+// ═══════════════════════════════════════════════════════
+// 3. 학기별 테마 (색상 클래스)
+//    카드 스타일 변경 시 여기와 아래 템플릿만 수정
+// ═══════════════════════════════════════════════════════
+const THEME = {
+  1: {
+    cardCls:    's1-card',
+    badge:      'bg-s1-pale text-s1',
+    mathBg:     'bg-s1-pale',
+    mathTitle:  'text-s1',
+    bar:        'bg-s1-mid',
+    semTitle:   'text-s1',
+  },
+  2: {
+    cardCls:    's2-card',
+    badge:      'bg-s2-pale text-s2',
+    mathBg:     'bg-s2-pale',
+    mathTitle:  'text-s2',
+    bar:        'bg-s2-mid',
+    semTitle:   'text-s2',
+  },
+}
+
+// ═══════════════════════════════════════════════════════
+// 4. 템플릿 함수
+//    카드 스타일을 바꾸려면 이 함수만 수정
+// ═══════════════════════════════════════════════════════
+function renderSemHeader(sem) {
+  const t = THEME[sem.id]
+  return `
+    <div class="mob-px max-w-[640px] mx-auto px-5 mt-12">
+      <div class="flex items-center gap-3 mb-5">
+        <div class="w-1 h-9 rounded ${t.bar} flex-shrink-0"></div>
+        <div>
+          <div class="text-[15px] font-bold leading-[1.3] ${t.semTitle}">${sem.title}</div>
+          <div class="text-xs text-gray-500 mt-0.5">${sem.subtitle}</div>
+        </div>
+      </div>
+    </div>`
+}
+
+function renderCard(w) {
+  const t = THEME[w.sem]
+
+  const namuUrl = `https://namu.wiki/w/${encodeURIComponent(w.namuTitle)}`
+  const imgBlock = `
+    <img class="game-img w-full h-[188px] object-cover block" id="img-${w.imgKey}" src="" alt="${w.title}" style="display:none">
+    <a href="${namuUrl}" target="_blank" rel="noopener"
+       class="img-placeholder w-full h-[188px] flex flex-col items-center justify-center gap-2 bg-gray-100 hover:bg-gray-200 transition-colors group"
+       id="ph-${w.imgKey}">
+      <span class="text-[44px]">${w.emoji}</span>
+      <span class="text-xs font-medium text-gray-400 group-hover:text-gray-600 flex items-center gap-1">
+        나무위키에서 보기
+        <svg xmlns="http://www.w3.org/2000/svg" class="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 6H5.25A2.25 2.25 0 0 0 3 8.25v10.5A2.25 2.25 0 0 0 5.25 21h10.5A2.25 2.25 0 0 0 18 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25" /></svg>
+      </span>
+    </a>`
+
+  return `
+    <div class="card ${t.cardCls} bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-xl hover:-translate-y-0.5 transition-all duration-200">
+      ${imgBlock}
+      <div class="px-5 py-4 border-b border-rule">
+        <div class="flex items-center gap-2.5 mb-2.5">
+          <span class="${t.badge} text-xs font-bold px-2.5 py-1 rounded-md">${w.week}주차</span>
+          <span class="text-xs text-gray-500">${w.date}</span>
+        </div>
+        <div class="text-[17px] font-bold leading-[1.3] text-ink tracking-tight">${w.title}</div>
+        <div class="text-xs text-gray-500 mt-0.5">${w.subtitle}</div>
+      </div>
+      <div class="flex flex-col">
+        <div class="sec-math px-5 py-3.5 border-b border-rule ${t.mathBg}">
+          <div class="text-xs font-bold tracking-[1.8px] uppercase mb-1.5 ${t.mathTitle}">수학적 원리</div>
+          <div class="text-[13.5px] leading-[1.8] text-ink-2">${w.math}</div>
+        </div>
+        <div class="sec-kids px-5 py-3.5 border-b border-rule bg-kids-bg">
+          <div class="text-xs font-bold tracking-[1.8px] uppercase mb-1.5 text-kids-c">💡 1학년 눈높이</div>
+          <div class="text-[13.5px] leading-[1.8] text-[#1F4E3D]">${w.kids}</div>
+        </div>
+        <div class="sec-spark px-5 py-3.5 bg-spark-bg">
+          <div class="text-xs font-bold tracking-[1.8px] uppercase mb-1.5 text-spark-acc">✨ 생각해보기</div>
+          <div class="text-[13.5px] leading-[1.8] text-gray-300 font-light">${w.spark}</div>
+        </div>
+      </div>
+    </div>`
+}
+
+// ═══════════════════════════════════════════════════════
+// 5. 렌더링
+// ═══════════════════════════════════════════════════════
+const app = document.getElementById('app')
+app.innerHTML = SEMESTERS.map(sem => `
+  ${renderSemHeader(sem)}
+  <div class="mob-px max-w-[640px] mx-auto flex flex-col gap-4 px-5 pb-2">
+    ${WEEKS.filter(w => w.sem === sem.id).map(renderCard).join('')}
+  </div>
+`).join('')
+
+// ═══════════════════════════════════════════════════════
+// 6. Wikipedia 이미지 로드
+// ═══════════════════════════════════════════════════════
+function showImage(img, ph, src) {
+  img.src = src
+  img.style.display = 'block'
+  ph.style.display  = 'none'
+  img.onerror = () => { img.style.display = 'none'; ph.style.display = 'flex' }
+}
+
+async function loadImage(w) {
+  const img = document.getElementById('img-' + w.imgKey)
+  const ph  = document.getElementById('ph-'  + w.imgKey)
+  if (!img || !ph) return
+
+  // 직접 URL이 있으면 API 호출 없이 바로 사용
+  if (w.directImg) { showImage(img, ph, w.directImg); return }
+
+  try {
+    const url  = `https://en.wikipedia.org/w/api.php?action=query&titles=${encodeURIComponent(w.wikiTitle)}&prop=pageimages&format=json&pithumbsize=700&origin=*`
+    const data = await fetch(url).then(r => r.json())
+    const page = Object.values(data.query?.pages ?? {})[0]
+    if (page?.thumbnail?.source) showImage(img, ph, page.thumbnail.source)
+  } catch(e) {}
+}
+
+WEEKS.forEach((w, i) => setTimeout(() => loadImage(w), i * 120))
+</script>
+</body>
+</html>
